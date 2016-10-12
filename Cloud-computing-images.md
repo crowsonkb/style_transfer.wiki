@@ -1,0 +1,11 @@
+Public Amazon AMI
+-----------------
+
+[Current location of AMI](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#LaunchInstanceWizard:ami=ami-03568d63)
+
+Preferred instance types (ordered by performance):
+- g2.2xlarge (1x GRID K520)
+- p2.xlarge (1x Tesla K80)
+- g2.8xlarge (4x GRID K520)
+- p2.8xlarge (8x Tesla K80)
+- p2.16xlarge (16x Tesla K80)
