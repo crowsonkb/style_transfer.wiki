@@ -1,0 +1,47 @@
+# Parameter usage
+
+## Startup
+
+`--init` supplies the image to use as the initial state in iteration 1. It is often set to be the same as the content image. If not specified, `style_transfer` will use a uniform noise initialization. The image is automatically resized to the same size and aspect ratio as the content image.
+
+`--state` supplies the optimizer internal state (last iterate, momentum, step count, etc.) to be loaded at the start of rendering. It can be used to continue rendering where an interrupted or completed render left off. `style_transfer` will automatically, on Ctrl-C or completion, save a `.state` file with the same name as the output image.
+
+TODO: explain what this is good for.
+
+## General rendering
+
+`-i` (or `--iterations`) supplies the number of iterations to use. It takes multiple values, for example `-i 200 150 100 -s 256 384 512 768` will perform 200 iterations at 256px, 150 iterations at 384px, and 100 iterations at all further scales. The default is 300, but you may want to lower it for scales past the first. The higher resolution the first scale is, the longer it will take to converge and values past 300 may be necessary.
+
+`-s` (or `--size`) supplies the size in pixels of each subsequent rendering scale. Content and `--init` images will be resized smaller or larger to fit into a square of that size. Style images will be resized smaller but not larger. For best quality I recommend to start with a small size, such as 256px, and proceed upward doubling the size every two steps. For example, `-s 250 375 500 750 1000` will render at 250px followed by 375px etc. `style_transfer` will resize its internal state at the end of each scale to the new rendering scale, providing a high quality initial state for the new scale.
+
+`-ss` (or `--style-scale`) TODO
+
+## Optimizer
+
+`-st` (or `--step-size`) supplies the maximum amount the image may change per iteration. The default of 15 would let a pixel move from RGB (60, 60, 60) to RGB (75, 75, 75) at most (where 0 is black and 255 is white). In jcjohnson/neural-style it is referred to as the 'learning rate'. Lowering the step size will require more iterations to reach convergence but may provide a better quality render. Raising it will have the opposite effect and is not recommended.
+
+`--avg-decay` TODO
+
+`--no-averaging` TODO
+
+## Loss function
+
+`-cw` (or `--content-weight`)
+
+`-dw` (or `--dd-weight`) Deep Dream weight. Reasonable values are 1x to 2x the content weight.
+
+`-tw` (or `--tv-weight`) applies a smoothness constraint ([total variation](https://en.wikipedia.org/wiki/Total_variation_denoising)) to the rendered image. It works by penalizing pixels which are more different from their neighbors, causing the optimizer to reduce this penalty. The default value of 1 is probably OK for most purposes. Lowering the value will result in a sharper, noisier image that takes more iterations to become smoother. Raising the value will result in a blurrier, smoother image that becomes smoother after fewer iterations.
+
+`-tp` (or `--tv-power`) supplies the exponent for the smoothness constraint. Reasonable values are 1.5-2.5, with lower values than the default 2 causing the smoothing to tend more toward preserving edges and creating flat patches of similar color.
+
+`-pw` (or `--p-weight`) applies a pixel magnitude constraint to the rendered image (a [p-norm](https://en.wikipedia.org/wiki/Norm_(mathematics)#p-norm) [regularizer](https://en.wikipedia.org/wiki/Regularization_(mathematics))). It works by penalizing pixels which are extremely bright or colorful, causing the optimizer to keep the pixel values roughly between RGB 0-255 to reduce this penalty. Increasing it from the default can be helpful for Deep Dream, supplying more negative feedback to balance Deep Dream's positive feedback. It moderates Deep Dream's often-garish contrast and allows it to converge to a solution rather than diverging. Generally the higher the Deep Dream weight, the more you want to raise the p-norm weight from the default.
+
+`-pp` (or `--p-power`) supplies the exponent ('p') for the p-norm regularizer. TODO
+
+`--content-layers`
+
+`--style-layers`
+
+`--dd-layers`
+
+etc.
