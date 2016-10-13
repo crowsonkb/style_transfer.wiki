@@ -9,3 +9,5 @@ Preferred instance types (ordered by performance):
 - g2.8xlarge (4x GRID K520)
 - p2.8xlarge (8x Tesla K80)
 - p2.16xlarge (16x Tesla K80)
+
+When running on a cloud computing machine, the `--no-browser` option, to disable opening the progress viewer in a browser window, is helpful.
