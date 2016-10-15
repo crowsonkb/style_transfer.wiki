@@ -26,9 +26,9 @@ TODO: explain what this is good for.
 
 ## Loss function
 
-`-cw` (or `--content-weight`)
+`-cw` (or `--content-weight`) supplies a weighting factor that makes the render look more like the original content image and less stylized. The value may need to be adjusted from the default 0.05 to provide a similar visual content/style balance using a different model or set of content layers.
 
-`-dw` (or `--dd-weight`) Deep Dream weight. Reasonable values are 1x to 2x the content weight.
+`-dw` (or `--dd-weight`) supplies the [Deep Dream](https://en.wikipedia.org/wiki/DeepDream) weighting factor. Reasonable values are 1x to 2x the content weight. Use it with the Adam optimizer only: it makes L-BFGS's line search fail.
 
 `-tw` (or `--tv-weight`) applies a smoothness constraint ([total variation](https://en.wikipedia.org/wiki/Total_variation_denoising)) to the rendered image. It works by penalizing pixels which are more different from their neighbors, causing the optimizer to reduce this penalty. The default value of 1 is probably OK for most purposes. Lowering the value will result in a sharper, noisier image that takes more iterations to become smoother. Raising the value will result in a blurrier, smoother image that becomes smoother after fewer iterations.
 
