@@ -36,12 +36,12 @@ TODO: explain what this is good for.
 
 `-pw` (or `--p-weight`) applies a pixel magnitude constraint to the rendered image (a [p-norm](https://en.wikipedia.org/wiki/Norm_(mathematics)#p-norm) [regularizer](https://en.wikipedia.org/wiki/Regularization_(mathematics))). It works by penalizing pixels which are extremely bright or colorful, causing the optimizer to keep the pixel values roughly between RGB 0-255 to reduce this penalty. Increasing it from the default can be helpful for Deep Dream, supplying more negative feedback to balance Deep Dream's positive feedback. It moderates Deep Dream's often-garish contrast and allows it to converge to a solution rather than diverging. Generally the higher the Deep Dream weight, the more you want to raise the p-norm weight from the default.
 
-`-pp` (or `--p-power`) supplies the exponent ('p') for the p-norm regularizer. TODO
+`-pp` (or `--p-power`) supplies the exponent ('p') for the p-norm regularizer. The default is 2. TODO
 
-`--content-layers`
+`--content-layers` The default set is {`conv4_2`}.
 
-`--style-layers`
+`--style-layers` The default set is {`conv1_1`, `conv2_1`, `conv3_1`, `conv4_1`, `conv5_1`}.
 
-`--dd-layers`
+`--dd-layers` The default set is empty.
 
 etc.
