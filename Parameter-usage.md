@@ -1,5 +1,3 @@
-# Parameter usage
-
 ## Startup
 
 `--init` supplies the image to use as the initial state in iteration 1. It is often set to be the same as the content image. If not specified, `style_transfer` will use a uniform noise initialization. The image is automatically resized to the same size and aspect ratio as the content image.
