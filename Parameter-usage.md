@@ -36,7 +36,7 @@ TODO: explain what this is good for.
 
 `-dw` (or `--dd-weight`) supplies the [Deep Dream](https://en.wikipedia.org/wiki/DeepDream) weighting factor. Reasonable values are 1x to 2x the content weight. If you are using L-BFGS, use `--shift-loss` to make sure the loss value does not go negative.
 
-`-tw` (or `--tv-weight`) applies a spatial smoothness constraint ([total variation](https://en.wikipedia.org/wiki/Total_variation_denoising)) to the rendered image. It works by penalizing pixels which are more different from their neighbors, causing the optimizer to reduce this penalty. The default value of 0.5 is probably OK for most purposes. Lowering the value will result in a sharper, noisier image that takes more iterations to become smoother. Raising the value will result in a blurrier, smoother image that becomes more smooth after fewer iterations.
+`-tw` (or `--tv-weight`) applies a spatial smoothness constraint ([total variation](https://en.wikipedia.org/wiki/Total_variation_denoising)) to the rendered image. It works by penalizing pixels which are more different from their neighbors, causing the optimizer to reduce this penalty. The default value of 1 is probably OK for most purposes. Lowering the value will result in a sharper, noisier image that takes more iterations to become smoother. Raising the value will result in a blurrier, smoother image that becomes more smooth after fewer iterations.
 
 `-tp` (or `--tv-power`) supplies the exponent for the smoothness constraint. Reasonable values are 1.5-2.5, with lower values than the default 2 causing the smoothing to tend more toward preserving edges and creating flat patches of similar color.
 
