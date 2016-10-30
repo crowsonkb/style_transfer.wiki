@@ -9,4 +9,4 @@ Preferred instance types (ordered by performance):
 - p2.8xlarge (8x Tesla K80)
 - p2.16xlarge (16x Tesla K80)
 
-When running on a cloud computing machine, the `--no-browser` option, to disable opening the progress viewer in a browser window, is helpful.
+When running on a cloud computing machine, the `--no-browser` option, to disable opening the progress viewer in a browser window, is helpful. On the Amazon AMI, port 8000 has been forwarded to port 80, so if your instance settings allow port 80 you can simply go to the instance's IP address in a web browser to view the iteration progress.
