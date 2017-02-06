@@ -2,7 +2,7 @@
 
 `--init` supplies the image to use as the initial state in iteration 1. It is often set to be the same as the content image. If not specified, `style_transfer` will use a uniform noise initialization. The image is automatically resized to the same size and aspect ratio as the content image.
 
-`--state` supplies the optimizer internal state (last iterate, momentum, step count, etc.) to be loaded at the start of rendering. It can be used to continue rendering where an interrupted or completed render left off. `style_transfer` will automatically, on Ctrl-C or completion, save a `.state` file with the same name as the output image. Python 2 and Python 3 cannot load each other's states, and the Adam and L-BFGS optimizers cannot load each others' states.
+`--state` supplies the optimizer internal state (last iterate, momentum, step count, etc.) to be loaded at the start of rendering. It can be used to continue rendering where an interrupted or completed render left off. `style_transfer` will automatically, on Ctrl-C or completion, save a `.state` file with the same name as the output image. Python 2 and Python 3 cannot load each other's states.
 
 TODO: explain what this is good for.
 
@@ -18,23 +18,15 @@ TODO: explain what this is good for.
 
 ## Optimizer
 
-`-o` (or `--optimizer`) Selects between the Adam first-order (gradient-descent) optimizer and the L-BFGS second-order (Quasi-Newton) optimizer. The default is Adam since it is far better tested. L-BFGS also does not work well with Deep Dream without `--shift-loss` since Deep Dream can make the loss value become negative, which causes L-BFGS's line search to fail. L-BFGS probably needs slightly fewer iterations for similar results, produces lower-noise images without using averaging, and produces slightly sharper images with averaging. It may or may not, in the end, produce subjectively better quality images. L-BFGS can also be CPU-hungry at higher resolutions: the current implementation of the optimizer is limited to one CPU core and it can become bottlenecked.
+`-st` (or `--step-size`) Supplies the maximum amount the image may change per iteration. The default of 15 would let a pixel move from RGB (60, 60, 60) to RGB (75, 75, 75) at most (where 0 is black and 255 is white). In [jcjohnson/neural-style](https://github.com/jcjohnson/neural-style) it is referred to as the 'learning rate'. Lowering the step size will require more iterations to reach convergence but may provide a better quality render. Raising it will have the opposite effect and is not recommended.
 
-`-st` (or `--step-size`) (*Adam only*) supplies the maximum amount the image may change per iteration. The default of 15 would let a pixel move from RGB (60, 60, 60) to RGB (75, 75, 75) at most (where 0 is black and 255 is white). In [jcjohnson/neural-style](https://github.com/jcjohnson/neural-style) it is referred to as the 'learning rate'. Lowering the step size will require more iterations to reach convergence but may provide a better quality render. Raising it will have the opposite effect and is not recommended.
-
-`--avg-decay` To reduce image noise and reduce the dependence of the outcome on the final iteration, `style_transfer` computes each displayed and saved iterate as a weighted average of all prior iterates ("polynomial-decay averaging"). This parameter controls that weighting. At the lowest value of 0, `style_transfer` will apply an equal weight to all previous iterates, and the more the value is raised the more the averaging will be biased toward later iterates. Raising the value from the default of 1 (linear weight decay) will make the image require fewer iterations but may increase image noise. 0-3 is a reasonable range. L-BFGS is less noisy than Adam and can be used with a higher value (I'd recommend 3).
-
-`--init-with-avg` By default, each new scale is initialized with the last non-averaged iterate from the previous scale, regardless of the averaging settings. Thus, averaging occurs only over the last scale. This option initializes each new scale with the last averaged iterate from the previous scale, which may or may not provide a better final result.
-
-`--no-averaging` Disables averaging of successive iterates. Provides the fastest convergence to the final solution, at the cost of image noise. Adam looks far worse with this option than L-BFGS and it is not recommended to disable averaging while using Adam, except for debugging purposes.
-
-`--shift-loss` adds the given value to the calculated loss. It can be used so that Deep Dream does not make the loss go negative, which allows L-BFGS to work better with Deep Dream.
+`--avg-window` Averages over this many previous iterates. The default is 20.
 
 ## Loss function
 
 `-cw` (or `--content-weight`) supplies a weighting factor that makes the render look more like the original content image and less stylized. The value may need to be adjusted from the default 0.05 to provide a similar visual content/style balance using a different model or set of content layers.
 
-`-dw` (or `--dd-weight`) supplies the [Deep Dream](https://en.wikipedia.org/wiki/DeepDream) weighting factor. Reasonable values are 1x to 2x the content weight. If you are using L-BFGS, use `--shift-loss` to make sure the loss value does not go negative.
+`-dw` (or `--dd-weight`) supplies the [Deep Dream](https://en.wikipedia.org/wiki/DeepDream) weighting factor. Reasonable values are 1x to 2x the content weight.
 
 `-tw` (or `--tv-weight`) applies a spatial smoothness constraint ([total variation](https://en.wikipedia.org/wiki/Total_variation_denoising)) to the rendered image. It works by penalizing pixels which are more different from their neighbors, causing the optimizer to reduce this penalty. The default value of 1 is probably OK for most purposes. Lowering the value will result in a sharper, noisier image that takes more iterations to become smoother. Raising the value will result in a blurrier, smoother image that becomes more smooth after fewer iterations.
 
