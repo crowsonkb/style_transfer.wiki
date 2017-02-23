@@ -8,11 +8,13 @@ TODO: explain what this is good for.
 
 ## General rendering
 
-`-i` (or `--iterations`) supplies the number of iterations to use. It takes multiple values, for example `-i 200 150 100 -s 256 384 512 768` will perform 200 iterations at 256px, 150 iterations at 384px, and 100 iterations at all further scales. The default is 300, but you may want to lower it for scales past the first. The higher resolution the first scale is, the longer it will take to converge and values past 300 may be necessary.
+`-i` (or `--iterations`) supplies the number of iterations to use. It takes multiple values, for example `-i 200 150 100` will perform 200 iterations at the first scale, 150 iterations at the second scale, and 100 iterations at all further scales. The default is 200 for the first scale and 100 for subsequent scales.
 
 `-s` (or `--size`) supplies the size in pixels of the output image. The default is 256.
 
 `--min-size` controls the size in pixels of the first and smallest rendering scale. The default is 256. Rendering will start at a scale no smaller than `--min-size` and continue through subsequent scales, each one sqrt(2) larger. That is, `-s 1024` will render at a scale of 256px followed by 362, 512, 724, and 1024 px. Content and init images will be resized smaller or larger to fit into a square of the current scale's size. Style images will be resized proportionally smaller but not larger unless `--style-scale-up` is specified. `style_transfer` will resize its internal state at the end of each scale to the new rendering scale, providing a high quality initial state for the new scale.
+
+N.B.: If the initial scale is set to too much larger than 256, it may take more than the default 200 iterations to converge and you will want to raise the value of `-i`.
 
 `-ss` (or `--style-scale`) TODO
 
