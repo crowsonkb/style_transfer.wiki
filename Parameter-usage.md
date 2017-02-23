@@ -1,6 +1,6 @@
 ## Startup
 
-`--init` supplies the image to use as the initial state in iteration 1. It is often set to be the same as the content image. If not specified, `style_transfer` will use a uniform noise initialization. The image is automatically resized to the same size and aspect ratio as the content image.
+`--init-image` supplies the image to use as the initial state in iteration 1. It is often set to be the same as the content image. If not specified, `style_transfer` will use a uniform noise initialization. The image is automatically resized to the same size and aspect ratio as the content image. If an initial image is specified that is close to a solution (i.e. you are resuming iteration) consider setting the step size (`-ss`) to lower than the default 15 to prevent noise accumulation.
 
 `--state` supplies the optimizer internal state (last iterate, momentum, step count, etc.) to be loaded at the start of rendering. It can be used to continue rendering where an interrupted or completed render left off. `style_transfer` will automatically, on Ctrl-C or completion, save a `.state` file with the same name as the output image. Python 2 and Python 3 cannot load each other's states.
 
@@ -18,7 +18,11 @@ TODO: explain what this is good for.
 
 ## Optimizer
 
-`-st` (or `--step-size`) Supplies the maximum amount the image may change per iteration. The default of 15 would let a pixel move from RGB (60, 60, 60) to RGB (75, 75, 75) at most (where 0 is black and 255 is white). In [jcjohnson/neural-style](https://github.com/jcjohnson/neural-style) it is referred to as the 'learning rate'. Lowering the step size will require more iterations to reach convergence but may provide a better quality render. Raising it will have the opposite effect and is not recommended.
+`-st` (or `--step-size`) supplies the maximum amount the image may change per iteration. The default of 15 would let a pixel move from RGB (60, 60, 60) to RGB (75, 75, 75) at most (where 0 is black and 255 is white). In [jcjohnson/neural-style](https://github.com/jcjohnson/neural-style) it is referred to as the 'learning rate'. Lowering the step size will require more iterations to reach convergence but may provide a better quality render. Raising it will have the opposite effect and is not recommended. If an initial image is specified that is close to a solution (i.e. you are resuming iteration) consider setting the step size to lower than the default 15 to prevent noise accumulation.
+
+`-sd` (or `--step-decay`) controls the decrease of the step size during each scale of rendering. It takes two arguments, gamma and power, which are 0.05 and 0.5 by default. The formula for step size is st * (1 + gamma * i)^(-power), where 'st' is the starting value given by `--st`. Lowering gamma will cause the step size to decay slower, while lowering power will cause the step size to decay *proportionately* less each step. The step size is reset back to the initial value every time rendering of a new scale starts.
+
+For reference, with the default values step_size=15, gamma=0.05 and power=0.5, the step size starts at 15, reaches 6.12 at iteration 100, and reaches 4.52 on iteration 200.
 
 `--avg-window` Averages over this many previous iterates. The default is 20.
 
