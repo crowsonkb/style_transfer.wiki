@@ -10,11 +10,15 @@ TODO: explain what this is good for.
 
 `-i` (or `--iterations`) supplies the number of iterations to use. It takes multiple values, for example `-i 200 150 100 -s 256 384 512 768` will perform 200 iterations at 256px, 150 iterations at 384px, and 100 iterations at all further scales. The default is 300, but you may want to lower it for scales past the first. The higher resolution the first scale is, the longer it will take to converge and values past 300 may be necessary.
 
-`-s` (or `--size`) supplies the size in pixels of each subsequent rendering scale. Content and `--init` images will be resized smaller or larger to fit into a square of that size. Style images will be resized smaller but not larger. For best quality I recommend to start with a small size, such as 256px, and proceed upward doubling the size every two steps. For example, `-s 250 375 500 750 1000` will render at 250px followed by 375px etc. `style_transfer` will resize its internal state at the end of each scale to the new rendering scale, providing a high quality initial state for the new scale.
+`-s` (or `--size`) supplies the size in pixels of the output image. The default is 256.
+
+`--min-size` controls the size in pixels of the first and smallest rendering scale. The default is 256. Rendering will start at a scale no smaller than `--min-size` and continue through subsequent scales, each one sqrt(2) larger. That is, `-s 1024` will render at a scale of 256px followed by 362, 512, 724, and 1024 px. Content and init images will be resized smaller or larger to fit into a square of the current scale's size. Style images will be resized proportionally smaller but not larger unless `--style-scale-up` is specified. `style_transfer` will resize its internal state at the end of each scale to the new rendering scale, providing a high quality initial state for the new scale.
 
 `-ss` (or `--style-scale`) TODO
 
 `--style-scale-up` Allow scaling the style image up. TODO
+
+`--tile-size` sets the maximum size of a rendering tile. The default is 512. It is recommended to set it no smaller than `--min-size`. If an image is bigger than the tile size it will be broken up into tiles which are rendered, potentially in parallel, on one or more available GPUs. The maximum GPU memory usage is controlled by the tile size, so it should be lowered if the image fails to fit into GPU memory.
 
 ## Optimizer
 
