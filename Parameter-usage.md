@@ -24,7 +24,7 @@ TODO: explain what this is good for.
 
 For reference, with the default values step_size=15, gamma=0.05 and power=0.5, the step size starts at 15, reaches 6.12 at iteration 100, and reaches 4.52 on iteration 200.
 
-`--avg-window` Averages over this many previous iterates. The default is 20.
+`--avg-window` controls the averaging window size. This implementation of the Adam optimizer uses iterate averaging to reduce image noise. With the default of 20, each iterate displayed in the user interface and written to disk will be the mean of about the last 20 underlying iterates. Raising it will increase image smoothness at the expense of convergence speed; lowering it has the reverse effect.
 
 ## Loss function
 
