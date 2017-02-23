@@ -2,8 +2,6 @@
 
 `--init-image` supplies the image to use as the initial state in iteration 1. It is often set to be the same as the content image. If not specified, `style_transfer` will use a uniform noise initialization. The image is automatically resized to the same size and aspect ratio as the content image. If an initial image is specified that is close to a solution (i.e. you are resuming iteration) consider setting the step size (`-st`) to lower than the default 15 to prevent noise accumulation.
 
-`--state` supplies the optimizer internal state (last iterate, momentum, step count, etc.) to be loaded at the start of rendering. It can be used to continue rendering where an interrupted or completed render left off. `style_transfer` will automatically, on Ctrl-C or completion, save a `.state` file with the same name as the output image. Python 2 and Python 3 cannot load each other's states.
-
 TODO: explain what this is good for.
 
 ## General rendering
@@ -24,13 +22,15 @@ N.B.: If the initial scale is set to too much larger than 256, it may take more 
 
 ## Optimizer
 
-`-st` (or `--step-size`) supplies the maximum amount the image may change per iteration. The default of 15 would let a pixel move from RGB (60, 60, 60) to RGB (75, 75, 75) at most (where 0 is black and 255 is white). In [jcjohnson/neural-style](https://github.com/jcjohnson/neural-style) it is referred to as the 'learning rate'. Lowering the step size will require more iterations to reach convergence but may provide a better quality render. Raising it will have the opposite effect and is not recommended. If an initial image is specified that is close to a solution (i.e. you are resuming iteration) consider setting the step size to lower than the default 15 to prevent noise accumulation.
+`-o` (or `--optimizer`) selects between the Adam and L-BFGS optimizers. The Adam optimizer is the default, and it tends to produce smoother but slightly less detailed images.
 
-`-sd` (or `--step-decay`) controls the decrease of the step size over time. It takes two arguments, gamma and power, which are 0.05 and 0.5 by default. The formula for step size is st / (1 + gamma * i)^power, where 'st' is the starting value given by `--st` and 'i' is the step number (counting from 0). Lowering gamma will cause the step size to decay slower, while lowering power will cause the step size to decay *proportionately* less each step. 'i' is reset back to 0 every time rendering of a new scale starts.
+`-st` (or `--step-size`), valid for the Adam optimizer only, supplies the maximum amount the image may change per iteration. The default of 15 would let a pixel move from RGB (60, 60, 60) to RGB (75, 75, 75) at most (where 0 is black and 255 is white). In [jcjohnson/neural-style](https://github.com/jcjohnson/neural-style) it is referred to as the 'learning rate'. Lowering the step size will require more iterations to reach convergence but may provide a better quality render. Raising it will have the opposite effect and is not recommended. If an initial image is specified that is close to a solution (i.e. you are resuming iteration) consider setting the step size to lower than the default 15 to prevent noise accumulation.
+
+`-sd` (or `--step-decay`) controls Adam's decrease of the step size over time. It takes two arguments, gamma and power, which are 0.05 and 0.5 by default. The formula for step size is st / (1 + gamma * i)^power, where 'st' is the starting value given by `--st` and 'i' is the step number (counting from 0). Lowering gamma will cause the step size to decay slower, while lowering power will cause the step size to decay *proportionately* less each step. 'i' is reset back to 0 every time rendering of a new scale starts.
 
 For reference, with the default values step_size=15, gamma=0.05 and power=0.5, the step size starts at 15, reaches 6.12 at iteration 100, and reaches 4.52 on iteration 200. Also note that setting either gamma or power to 0 disables step size decay.
 
-`--avg-window` controls the averaging window size. This implementation of the Adam optimizer uses iterate averaging to reduce image noise. With the default of 20, each iterate displayed in the user interface and written to disk will be the mean of about the last 20 underlying iterates. Raising it will increase image smoothness at the expense of convergence speed; lowering it has the reverse effect.
+`--avg-window` controls Adam's averaging window size. This implementation of the Adam optimizer uses iterate averaging to reduce image noise. With the default of 20, each iterate displayed in the user interface and written to disk will be the mean of about the last 20 underlying iterates. Raising it will increase image smoothness at the expense of convergence speed; lowering it has the reverse effect.
 
 ## Loss function
 
