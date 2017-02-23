@@ -1,6 +1,6 @@
 ## Startup
 
-`--init-image` supplies the image to use as the initial state in iteration 1. It is often set to be the same as the content image. If not specified, `style_transfer` will use a uniform noise initialization. The image is automatically resized to the same size and aspect ratio as the content image. If an initial image is specified that is close to a solution (i.e. you are resuming iteration) consider setting the step size (`-ss`) to lower than the default 15 to prevent noise accumulation.
+`--init-image` supplies the image to use as the initial state in iteration 1. It is often set to be the same as the content image. If not specified, `style_transfer` will use a uniform noise initialization. The image is automatically resized to the same size and aspect ratio as the content image. If an initial image is specified that is close to a solution (i.e. you are resuming iteration) consider setting the step size (`-st`) to lower than the default 15 to prevent noise accumulation.
 
 `--state` supplies the optimizer internal state (last iterate, momentum, step count, etc.) to be loaded at the start of rendering. It can be used to continue rendering where an interrupted or completed render left off. `style_transfer` will automatically, on Ctrl-C or completion, save a `.state` file with the same name as the output image. Python 2 and Python 3 cannot load each other's states.
 
