@@ -22,7 +22,7 @@ TODO: explain what this is good for.
 
 `-sd` (or `--step-decay`) controls the decrease of the step size during each scale of rendering. It takes two arguments, gamma and power, which are 0.05 and 0.5 by default. The formula for step size is st / (1 + gamma * i)^power, where 'st' is the starting value given by `--st` and 'i' is the step number (counting from 0). Lowering gamma will cause the step size to decay slower, while lowering power will cause the step size to decay *proportionately* less each step. 'i' is reset back to 0 every time rendering of a new scale starts.
 
-For reference, with the default values step_size=15, gamma=0.05 and power=0.5, the step size starts at 15, reaches 6.12 at iteration 100, and reaches 4.52 on iteration 200.
+For reference, with the default values step_size=15, gamma=0.05 and power=0.5, the step size starts at 15, reaches 6.12 at iteration 100, and reaches 4.52 on iteration 200. Also note that setting either gamma or power to 0 disables step size decay.
 
 `--avg-window` controls the averaging window size. This implementation of the Adam optimizer uses iterate averaging to reduce image noise. With the default of 20, each iterate displayed in the user interface and written to disk will be the mean of about the last 20 underlying iterates. Raising it will increase image smoothness at the expense of convergence speed; lowering it has the reverse effect.
 
