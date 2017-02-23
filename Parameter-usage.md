@@ -12,7 +12,7 @@ TODO: explain what this is good for.
 
 `-s` (or `--size`) supplies the size in pixels of the output image. The default is 256.
 
-`--min-size` controls the size in pixels of the first and smallest rendering scale. The default is 256. Rendering will start at a scale no smaller than `--min-size` and continue through subsequent scales, each one sqrt(2) larger. That is, `-s 1024` will render at a scale of 256px followed by 362, 512, 724, and 1024 px. Content and init images will be resized smaller or larger to fit into a square of the current scale's size. Style images will be resized proportionally smaller but not larger unless `--style-scale-up` is specified. `style_transfer` will resize its internal state at the end of each scale to the new rendering scale, providing a high quality initial state for the new scale.
+`--min-size` controls the size in pixels of the first and smallest rendering scale. The default is 182. Rendering will start at a scale no smaller than `--min-size` and continue through subsequent scales, each one sqrt(2) larger. That is, `-s 1024` will render at a scale of 256px followed by 362, 512, 724, and 1024 px. The next smallest scale, 181px, is excluded by `--min-size`=182. Content and init images will be resized smaller or larger to fit into a square of the current scale's size. Style images will be resized proportionally smaller but not larger unless `--style-scale-up` is specified. `style_transfer` will resize its internal state at the end of each scale to the new rendering scale, providing a high quality initial state for the new scale.
 
 N.B.: If the initial scale is set to too much larger than 256, it may take more than the default 200 iterations to converge and you will want to raise the value of `-i`.
 
