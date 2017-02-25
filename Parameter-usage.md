@@ -52,9 +52,9 @@ For reference, with the default values step_size=15, gamma=0.05 and power=0.5, t
 
 `-wt` (or `--wt-type`) specifies which wavelet type to use for denoising. `style_transfer` uses [PyWavelets](http://www.pybytes.com/pywavelets/) as its discrete wavelet library, and there is a list of supported wavelet types [here](http://wavelets.pybytes.com). The default is `db4`.
 
-`-ww` (or `--wt-weight`) specifies the wavelet denoising strength. The default is 15 and reasonable values are probably between 10 and 20.
+`-ww` (or `--wt-weight`) specifies the wavelet denoising strength. The default is 10 and reasonable values are probably between 5 and 20.
 
-`-wp` (or `--wt-power`) specifies the p-norm exponent for wavelet denoising. The denoiser works by applying an L1, L2, or custom exponent penalty to the detail coefficients. Setting this to 1 will perform [soft thresholding](http://www.numerical-tours.com/matlab/denoisingwav_1_wavelet_1d/#19) on the wavelet coefficients. Higher values tend to produce smoother results, though, and it is reasonable to set it as high as 3. The default is 2.5.
+`-wp` (or `--wt-power`) specifies the p-norm exponent for wavelet denoising. The denoiser works by applying an L1, L2, or custom exponent penalty to the detail coefficients. Setting this to 1 will perform [soft thresholding](http://www.numerical-tours.com/matlab/denoisingwav_1_wavelet_1d/#19) on the wavelet coefficients. Higher values tend to produce smoother results, though, and it is reasonable to set it as high as 3. The default is 2.
 
 ## Etc
 
