@@ -1,6 +1,10 @@
 ## Amazon AMI
 
-[Current location of AMI](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#LaunchInstanceWizard:ami=ami-ad8b2dcd). It is preferred to bookmark this wiki page instead of the image itself, since the image's URL will change when it is updated.
+[Current location of AMI](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#LaunchInstanceWizard:ami=ami-ef991a8f).
+
+[Launch a spot request](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#LaunchInstanceWizard:ami=ami-ef991a8f;type=spot) of it here; it is often much cheaper but your instance can be preempted if you are outbid.
+
+It is preferred to bookmark this wiki page instead of the image itself, since the image's URL will change when it is updated.
 
 Preferred instance types (ordered by performance):
 - g2.2xlarge (1x GRID K520)
