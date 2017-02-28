@@ -38,23 +38,13 @@ For reference, with the default values step_size=15, gamma=0.05 and power=0.5, t
 
 `-dw` (or `--dd-weight`) supplies the [Deep Dream](https://en.wikipedia.org/wiki/DeepDream) weighting factor. Reasonable values are 1x to 2x the content weight.
 
-`-pw` (or `--p-weight`) applies a pixel magnitude constraint to the rendered image (a [p-norm](https://en.wikipedia.org/wiki/Norm_(mathematics)#p-norm) [regularizer](https://en.wikipedia.org/wiki/Regularization_(mathematics))). It works by penalizing pixels which are extremely far from medium gray, causing the optimizer to keep the pixel values roughly between RGB 0-255 to reduce this penalty. Increasing it from the default 2 can be helpful for Deep Dream, supplying more negative feedback to balance Deep Dream's positive feedback. It moderates Deep Dream's often-garish contrast and allows it to converge to a solution rather than diverging. Generally the higher the Deep Dream weight, the more you want to raise the p-norm weight from the default.
-
-`-pp` (or `--p-power`) supplies the exponent ('p') for the p-norm regularizer. The default is 6. TODO
-
-## Denoiser
-
-`-d` (or `--denoiser`) selects between the default fast total variation denoiser and the more CPU-hungry but higher quality wavelet denoiser.
-
 `-tw` (or `--tv-weight`) applies a spatial smoothness constraint ([total variation](https://en.wikipedia.org/wiki/Total_variation_denoising)) to the rendered image. It works by penalizing pixels which are more different from their neighbors, causing the optimizer to reduce this penalty. The default value of 5 is probably OK for most purposes. Lowering the value will result in a sharper, noisier image that takes more iterations to become smoother. Raising the value will result in a blurrier, smoother image that becomes more smooth after fewer iterations.
 
 `-tp` (or `--tv-power`) supplies the exponent for the smoothness constraint. Reasonable values are 1-2.5, with lower values than the default 2 causing the smoothing to tend more toward preserving edges and creating flat patches of similar color.
 
-`-wt` (or `--wt-type`) specifies which wavelet type to use for denoising. `style_transfer` uses [PyWavelets](http://www.pybytes.com/pywavelets/) as its discrete wavelet library, and there is a list of supported wavelet types [here](http://wavelets.pybytes.com). The default is `db4`.
+`-pw` (or `--p-weight`) applies a pixel magnitude constraint to the rendered image (a [p-norm](https://en.wikipedia.org/wiki/Norm_(mathematics)#p-norm) [regularizer](https://en.wikipedia.org/wiki/Regularization_(mathematics))). It works by penalizing pixels which are extremely far from medium gray, causing the optimizer to keep the pixel values roughly between RGB 0-255 to reduce this penalty. Increasing it from the default 2 can be helpful for Deep Dream, supplying more negative feedback to balance Deep Dream's positive feedback. It moderates Deep Dream's often-garish contrast and allows it to converge to a solution rather than diverging. Generally the higher the Deep Dream weight, the more you want to raise the p-norm weight from the default.
 
-`-ww` (or `--wt-weight`) specifies the wavelet denoising strength. The default is 10 and reasonable values are probably between 5 and 20.
-
-`-wp` (or `--wt-power`) specifies the p-norm exponent for wavelet denoising. The denoiser works by applying an L1, L2, or custom exponent penalty to the detail coefficients. Setting this to 1 will perform [soft thresholding](http://www.numerical-tours.com/matlab/denoisingwav_1_wavelet_1d/#19) on the wavelet coefficients. Higher values tend to produce smoother results, though, and it is reasonable to set it as high as 3. The default is 2.
+`-pp` (or `--p-power`) supplies the exponent ('p') for the p-norm regularizer. The default is 6. TODO
 
 ## Etc
 
