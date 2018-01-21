@@ -1,8 +1,8 @@
 ## Amazon AMI
 
-[Current location of AMI](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#LaunchInstanceWizard:ami=ami-ef991a8f).
+[Current location of AMI](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#LaunchInstanceWizard:ami=ami-77a5180f).
 
-[Launch a spot request of it here](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#LaunchInstanceWizard:ami=ami-ef991a8f;type=spot). Spot requests are often much cheaper but your instance can be preempted if you are outbid.
+[Launch a spot request of it here](https://us-west-2.console.aws.amazon.com/ec2/v2/home?region=us-west-2#LaunchInstanceWizard:ami=ami-77a5180f;type=spot). Spot requests are often much cheaper but your instance can be preempted if you are outbid.
 
 It is preferred to bookmark this wiki page instead of the image itself, since the image's URL will change when it is updated.
 
