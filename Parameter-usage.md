@@ -1,3 +1,17 @@
+## General
+
+`-ci` (or `--content-image`) supplies the image to use as the content image.
+
+`-si` (or `--style-images`) supplies the image (or images) to use as the style.
+
+`-oi` (or `--output-image`) supplies the filename of the output image.
+
+`--config` supplies the path to a configuration file.
+
+`--devices` specifies the devices to use. The default is `-1`, the CPU. GPUs supporting CUDA are numbered sequentially starting at 0. If you have one GPU, you should set this to `0`. If you have more than one GPU, separate device numbers with spaces.
+
+`--caffe-path` supplies the path to the Caffe installation. If you cloned Caffe from GitHub, this is the directory you cloned it into.
+
 ## Startup
 
 `--init-image` supplies the image to use as the initial state in iteration 1. It is often set to be the same as the content image. If not specified, `style_transfer` will use a uniform noise initialization. The image is automatically resized to the same size and aspect ratio as the content image. If an initial image is specified that is close to a solution (i.e. you are resuming iteration) consider setting the step size (`-st`) to lower than the default 15 to prevent noise accumulation.
