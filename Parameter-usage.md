@@ -2,7 +2,7 @@
 
 `-ci` (or `--content-image`) supplies the image to use as the content image.
 
-`-si` (or `--style-images`) supplies the image (or images) to use as the style.
+`-si` (or `--style-images`) supplies the image (or images) to use as the style, separated by spaces if there is more than one.
 
 `-oi` (or `--output-image`) supplies the filename of the output image.
 
